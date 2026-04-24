@@ -1,28 +1,53 @@
 Helios: GPU-Aware Multi-Agent AI Orchestrator
-A high-performance AI system that orchestrates multiple models in parallel using GPU-aware scheduling and optimized inference pipelines.
+
+A high-performance AI system designed to orchestrate multiple models in parallel using GPU-aware scheduling and optimized inference pipelines.
 
 Overview
+
 Helios is a production-oriented AI orchestration engine that executes multiple AI workloads concurrently while optimizing for latency, throughput, and GPU utilization.
-Unlike traditional AI applications that run models sequentially, Helios introduces a dynamic scheduling layer that coordinates execution across agents, enabling real-time, scalable AI systems.
 
-Core Capabilities:
+Traditional AI systems typically execute models sequentially, leading to inefficiencies and increased latency. Helios introduces a dynamic scheduling layer that coordinates execution across multiple agents, enabling scalable, real-time AI systems.
 
+Core Capabilities
 Parallel Multi-Agent Execution
-Concurrently runs multiple AI agents (LLM, Computer Vision, Risk Analysis)
 
+Executes multiple AI agents concurrently, including:
+
+Large Language Model (LLM)
+Computer Vision model (YOLO-based detection)
+Risk Analysis module
 GPU-Aware Scheduling Engine
-Dynamically manages workload execution using batching, prioritization, and queue-based scheduling
 
+Manages workload execution using:
+
+Priority-based scheduling
+Queue-driven execution
+Parallel task orchestration
 Optimized Inference Pipeline
-Integrated support for TensorRT acceleration, FP16 precision, and INT8 quantization
 
+Supports high-performance inference through:
+
+GPU acceleration (CUDA)
+Model caching
+Reduced latency execution
+Extensible support for TensorRT and quantization (FP16 / INT8)
 Real-Time Performance Monitoring
-Measures latency, throughput, and system efficiency across agents
 
+Tracks system-level metrics such as:
+
+End-to-end latency
+Agent-level execution time
+Throughput estimation
+GPU memory utilization
 Modular System Design
-Clean separation of orchestration, scheduling, and agent-level processing
 
-System Architecture:
+Separates concerns across:
+
+Agents (LLM, Vision, Risk)
+Scheduler
+Orchestrator
+Utility and metrics layers
+System Architecture
                 ┌──────────────────────┐
                 │      User Input      │
                 └─────────┬────────────┘
@@ -37,51 +62,52 @@ System Architecture:
         ▼                 ▼                 ▼
 ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
 │ Vision Agent │  │  LLM Agent   │  │  Risk Agent  │
-│ (CV Model)   │  │ (Text Model) │  │ (Scoring)    │
+│ (YOLO Model) │  │ (Text Model) │  │ (Scoring)    │
 └──────┬───────┘  └──────┬───────┘  └──────┬───────┘
        │                 │                 │
        └──────────┬──────┴──────┬──────────┘
                   ▼             ▼
            ┌─────────────────────────┐
            │     GPU Scheduler       │
-           │ (Batching + Priority)   │
+           │ (Priority + Parallel)   │
            └──────────┬──────────────┘
                       ▼
            ┌─────────────────────────┐
            │ Optimized Inference     │
-           │ (CUDA / TensorRT)       │
+           │ (CUDA / TensorRT-ready) │
            └──────────┬──────────────┘
                       ▼
            ┌─────────────────────────┐
            │ Performance Monitoring  │
            │ Latency | Throughput    │
            └─────────────────────────┘
-
-Use Case:
-AI Surveillance & Risk Detection System
+Use Case
+AI Surveillance and Risk Detection System
 
 Helios processes real-time inputs by:
-Detecting objects/events using Computer Vision
-Generating contextual insights via LLM
-Assigning risk scores using rule-based or learned models
-This demonstrates coordinated multi-agent intelligence under performance constraints.
 
-Performance Highlights:
-Reduced end-to-end latency via parallel execution
-Improved throughput through dynamic batching
-Efficient GPU utilization using optimized inference pipelines
+Detecting objects using Computer Vision
+Generating contextual responses via LLM
+Computing risk scores using combined signals
 
+This demonstrates coordinated multi-agent reasoning under real-world performance constraints.
 
-Tech Stack:
+Performance Highlights
+Significant reduction in end-to-end latency through parallel execution
+Improved throughput via concurrent agent processing
+Efficient GPU utilization with real-time inference tracking
+Transition from sequential to orchestrated multi-agent pipeline
+
+Detailed metrics available in benchmarks/performance_report.md.
+
+Tech Stack
 Backend: FastAPI
 AI/ML: PyTorch, Transformers
-GPU Acceleration: CUDA, TensorRT
-Computer Vision: OpenCV
+Computer Vision: YOLOv5 (Ultralytics)
+GPU Acceleration: CUDA
 Concurrency: asyncio
-Monitoring: Custom performance metrics
-
-
-Project Structure:
+Monitoring: Custom metrics layer
+Project Structure
 helios-gpu-orchestrator/
 │
 ├── app/
@@ -91,15 +117,29 @@ helios-gpu-orchestrator/
 │   ├── services/         # Orchestration pipeline
 │   └── utils/            # Metrics and helpers
 │
-├── models/               # Optimized model files
-├── benchmarks/           # Performance logs
-├── dashboard/            # Visualization interface
-├── tests/                # Unit tests
+├── models/               # Model files (optional/local)
+├── benchmarks/           # Performance reports
+├── dashboard/            # Visualization (optional)
+├── tests/                # API and logic tests
+├── requirements.txt
+└── README.md
+Key Engineering Focus
 
+Helios addresses core system-level AI challenges:
 
-Key Engineering Focus:
-Helios is built to address real-world AI system challenges:
 Coordinating multiple models under shared GPU constraints
-Reducing inference latency in real-time applications
-Maximizing throughput without degrading performance
-Designing scalable and modular AI pipelines
+Reducing inference latency in real-time environments
+Maximizing throughput without sacrificing accuracy
+Designing scalable, modular AI pipelines
+Running the Project
+pip install -r requirements.txt
+python -m uvicorn app.main:app
+
+Access API:
+
+http://127.0.0.1:8000/docs
+Running Tests
+pytest tests
+Conclusion
+
+Helios demonstrates a system-level approach to AI deployment, focusing on efficient execution, orchestration, and performance optimization rather than isolated model usage.
